@@ -1,0 +1,44 @@
+{
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#css/*": "./resources/css/*",
+    "#js/*": "./resources/js/*"
+  },
+  "scripts": {
+    "dev": "concurrently --kill-others --names server,queue,vite --prefix-colors blue,green,magenta \"npm run dev:server\" \"npm run dev:queue\" \"npm run dev:vite\"",
+    "dev:server": "go run github.com/air-verse/air@v1.67.4",
+    "dev:queue": "go run github.com/air-verse/air@v1.67.4 -tmp_dir storage/framework/air-queue -build.args_bin queue:work",
+    "dev:vite": "vp dev",
+    "build": "vp build",
+    "build:ssr": "vp build && vp build --ssr",
+    "ssr": "node bootstrap/ssr/app.js",
+    "types:check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "check": "TSRS_LINT_RUN_EXTERNAL_CODE=1 vp check && npm run types:check",
+    "check:fix": "TSRS_LINT_RUN_EXTERNAL_CODE=1 vp check --fix"
+  },
+  "dependencies": {
+    "@inertiajs/svelte": "^3.12.0",
+    "@inertiajs/vite": "^3.12.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "svelte": "^5.61.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.1.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+  },
+  "devDependencies": {
+    "@sveltejs/ts-content-mapper": "^0.2.1",
+    "@types/node": "^22.13.5",
+    "concurrently": "^10.0.6",
+    "laravel-vite-plugin": "^3.2.0",
+    "svelte-check": "^4.8.1",
+    "vite-plus": "1.8.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  }
+}
